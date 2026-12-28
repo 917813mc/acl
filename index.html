@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Archive Lanucher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Archive Lanucher</h1>
+
+        <p>Windows x64 Minecraft 启动器。最新版本 2.3.0（Archive Lanucher）。</p>
+        <a id="download" class="download-button" href="https://adminxie.lanzouv.com/icJbg4kywzgh" target="_blank"
+            rel="noopener noreferrer" download>下载:密码9178（2.3.0）</a>
+        <a id="goandroid" class="download-android" href="./android.html">Android 版说明</a>
+        <a id="goskin" class="download-android" href="./skin.html">皮肤站</a>
+        <div class="release-card">
+            <p class="meta"><strong>最新版本：</strong>2.3.0</p>
+            <p class="meta"><strong>构建时间：</strong>待发布更新</p>
+            <p class="meta"><strong>文件：</strong><code>Archive Lanucher</code></p>
+            <p class="meta"><strong>SHA-256：</strong><code
+                    id="hash">待发布后更新</code></p>
+            <p class="meta"><strong>Authenticode：</strong>已签名，发布者 XIE；自签名证书，含 DigiCert 时间戳。</p>
+            <p class="meta"><a href="./XIE-Code-Signing.cer" download>下载 XIE 公共签名证书</a></p>
+            <p class="meta">证书 SHA-1 指纹：<code>1CB6A713BA47BB7C56CCFBC853AE4283F52C706D</code></p>
+        </div>
+
+        <div class="log-entry">
+            <h2>首次验证签名</h2>
+            <p>此版本使用 XIE 自签名证书。它不是公开 CA 证书，Windows 和浏览器默认不会自动信任。请先核对上方指纹，只在确认信任发布者后，才考虑导入证书。</p>
+            <p>PowerShell 验证命令：</p>
+            <code>Get-AuthenticodeSignature .\MC_LACH.exe</code>
+            <p>导入证书会将该发布者加入当前 Windows 用户的信任存储，并非安装程序的必要步骤；不要导入来源不明的证书。自签名也不保证 SmartScreen 或浏览器不显示提示。</p>
+        </div>
+
+        <h2>更新日志</h2>
+        <div class="log-entry">
+            <h3>2.3.0 <span class="date">2026-12-27</span></h3>
+            <ul>
+                <li>启动器代码与界面完成重写，统一新版本结构</li>
+                <li>启动器名称更新为 Archive Lanucher，并统一窗口标题与发布元数据</li>
+                <li>创建实例流程改为独立界面，支持按 Minecraft 版本和原版、Fabric、Forge 加载器创建并下载实例</li>
+                <li>主页首次无实例时的“下载 Minecraft”入口会直接打开创建实例界面</li>
+                <li>修复实例名称允许点号、资源下载进度和任务计数异常，并改进下载取消与错误提示</li>
+                <li>完善实例管理、资源下载、启动器提示与启动流程</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.20 <span class="date">2026-12-25 21:21</span></h3>
+            <ul>
+                <li>修复右下角下载任务卡出现浅色方框的问题</li>
+                <li>服务器快捷启动成功后，在窗口左上角提示已启动的实例</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.19 <span class="date">2026-12-25</span></h3>
+            <ul>
+                <li>资源列表操作列固定对齐，长标题和介绍自动省略</li>
+                <li>新增资源详情、版本筛选与兼容版本的精确安装</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.18 <span class="date">2026-12-25</span></h3>
+            <ul>
+                <li>隐藏滚动条白色轨道，同时保留滚轮滚动</li>
+                <li>修复下载分类与模组内容叠加错位</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.17 <span class="date">2026-12-24</span></h3>
+            <ul>
+                <li>Mojang 版本清单加载失败时可在主页重试</li>
+                <li>下载分类整合到同一页面，并增加 CurseForge 官网搜索与本地 Mod 导入</li>
+                <li>主页增加可配置的一键下载并加入服务器快捷启动</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.13 <span class="date">2026-12-23 22:00</span></h3>
+            <ul>
+                <li>支持 Minecraft 26.3；下载页区分正式版与快照版</li>
+                <li>启动过程显示进度并锁定启动按钮，下载失败提示统一中文化</li>
+                <li>强制暗色主题并移除个性化壁纸残留，修复悬停文字不可见</li>
+                <li>资源页左侧分类与加载器入口可真正切换，窗口按显示器区域自适应</li>
+                <li>启动器图标更新为 icon1.jpg，实例隔离可在设置中开关</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.12 <span class="date">2026-12-04 19:04</span></h3>
+            <ul>
+                <li>统一为 XIE Minecraft 启动器品牌，并补充文件版本信息</li>
+                <li>突出玩家名称输入框，增加轻量窗口入场动画</li>
+                <li>添加 XIE Authenticode 自签名及可信时间戳</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.11 <span class="date">2026-11-21 08:49:28</span></h3>
+            <ul>
+                <li>账户页新增清除已保存 LittleSkin 登录的选项</li>
+                <li>清除记住的登录不会中断当前游戏会话</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.10 <span class="date">2026-11-21 08:39:35</span></h3>
+            <ul>
+                <li>LittleSkin 登录凭证使用 Windows DPAPI 加密保存</li>
+                <li>启动器下次打开时自动恢复已保存的角色会话</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.9 <span class="date">2026-11-21 08:27:40</span></h3>
+            <ul>
+                <li>LittleSkin 登录后改为查询所选角色的 LittleSkin 皮肤</li>
+                <li>离线和 Microsoft 登录继续使用 Mojang 皮肤</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.8 <span class="date">2026-11-21 01:16:22</span></h3>
+            <ul>
+                <li>根据玩家 ID 查询 Mojang 皮肤并显示头像</li>
+                <li>LittleSkin 多角色账号登录时可选择游戏角色</li>
+                <li>移除主页头像占位字样和固定昵称</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.7 <span class="date">2026-11-21 01:03:05</span></h3>
+            <ul>
+                <li>主页增加详细新手教程独立窗口</li>
+                <li>下载任务集中显示当前文件、实时速度、剩余文件与进度</li>
+                <li>主页底部进度改为右下角下载快捷球，并可跳转下载页</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.6 <span class="date">2026-11-21 00:26:28</span></h3>
+            <ul>
+                <li>日志区隐藏右侧滚动条</li>
+                <li>首次启动玩家ID默认为空，下载完成后提醒设置</li>
+                <li>添加离线、LittleSkin 第三方与 Microsoft 正版账号登录</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.5 <span class="date">2026-11-20 23:11:46</span></h3>
+            <ul>
+                <li>读取发布页全部历史日志并直接硬编码到主页日志区</li>
+                <li>主页不再请求发布页，离线仍可显示完整更新日志</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.4 <span class="date">2026-11-20 23:01:15</span></h3>
+            <ul>
+                <li>调整右上角窗口按钮位置：左最小化、中最大化、右关闭</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.3 <span class="date">2026-11-20 22:53:33</span></h3>
+            <ul>
+                <li>修复右上角红黄绿窗口按钮在部分主题下不显示的问题</li>
+                <li>改为固定红黄绿圆点模板，关闭、最小化和最大化按钮保持独立工作</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.2 <span class="date">2026-11-20 22:46:25</span></h3>
+            <ul>
+                <li>修复右上角红黄绿窗口控制按钮的顺序与交互</li>
+                <li>支持标题栏拖动、双击最大化以及锁定尺寸时禁止缩放</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.1 <span class="date">2026-11-20 22:36:44</span></h3>
+            <ul>
+                <li>完全重写选择框样式，并统一主题对比文字色</li>
+                <li>修复资源页与下载页左侧导航仍为白色的问题</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.1.0 <span class="date">2026-11-20 22:23:31</span></h3>
+            <ul>
+                <li>重构主页主题画布与边缘表面</li>
+                <li>修复服务器地址、资源分类、下载页和个性化输入框的主题颜色</li>
+                <li>主页中区改为启动器更新日志</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.0.1 <span class="date">2026-11-17 22:19:12</span></h3>
+            <ul>
+                <li>修复在实例没有安装好或者缺失时点任可下载,逻辑会自动新加一个下载对象</li>
+                <li>添加设置:添加了个性化和Java管理</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>2.0.0 <span class="date">2026-11-17 21:41:52</span></h3>
+            <ul>
+                <li>添加forge和fabric2个核心的下载方式</li>
+                <li>修复加载MC时下载并启动按钮时灰的</li>
+                <li>修复退出游戏后也是灰的</li>
+                <li>美化GUI与按钮</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>1.9.9 <span class="date">2026-11-17 20:31:57</span></h3>
+            <ul>
+                <li class="power">当 人 民 的 作 者 , 取 消 一 切 限 制</li>
+                <li>是的,启动器限制已经取消</li>
+                <li>有bug班上直接找我,GitHub的issues你们也不会提</li>
+                <li class="strike">mod加载器大概周末做</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>1.6.3 <span class="date">2026-11-17 20:10:24</span></h3>
+            <ul>
+                <li>添加从CurseForge与Modrinth的下载mod源</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>1.6.2 <span class="date">2026-11-17 19:40:12</span></h3>
+            <ul>
+                <li>添加MC实例下载</li>
+                <li>修复在win10环境下闪退的问题</li>
+                <li>添加原版资源区分</li>
+            </ul>
+        </div>
+        <div class="log-entry">
+            <h3>1.5.2 <span class="date">2026-11-16 22:32:43</span></h3>
+            <ul>
+                <li>修复部分环境下启动后无法连接服务器的问题</li>
+                <li class="strike">更新下载地址（两个地址任选其一，密码均为 9178）</li>
+                <li>C#构建成功</li>
+            </ul>
+        </div>
+
+        <div class="log-entry">
+            <h3>1.3.1 <span class="date">2026-11-16 20:21:01</span></h3>
+            <ul>
+                <li>自动分配内存</li>
+                <li class="strike">添加服务器与进程限制</li>
+                <li class="strike">现在是2分之一概率!!!!!!!</li>
+            </ul>
+        </div>
+
+        <div class="log-entry">
+            <h3>1.0.0 <span class="date">2026-11-16 18:58:32</span></h3>
+            <ul>
+                <li>新增自动校验客户端完整性</li>
+                <li>整合 Java 运行环境，无需额外安装</li>
+                <li>完善逻辑</li>
+                <li>制作框架</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

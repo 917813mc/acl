@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>皮肤站 - XIE Minecraft 启动器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>皮肤站</h1>
+        <p>在 LittleSkin 找皮肤，或者按 ID 打开皮肤文件。搜索结果和皮肤文件都在新标签页打开。</p>
+
+        <div class="log-entry" id="cooldown-tip" hidden>
+            <p id="cooldown-text">首次打开，按钮 2 秒后可用，先看看下面的用法。</p>
+        </div>
+
+        <h2>搜索皮肤</h2>
+        <div class="log-entry">
+            <form id="search-form" class="field-row" action="https://littleskin.cn/skinlib" method="get" target="_blank"
+                rel="noopener noreferrer">
+                <input type="hidden" name="filter" value="skin">
+                <input type="hidden" name="sort" value="time">
+                <input type="hidden" name="page" value="1">
+                <input id="keyword" type="search" name="keyword" placeholder="皮肤名字，比如 猫、初音、校服" aria-label="皮肤名称"
+                    autocomplete="off" required>
+                <button type="submit">搜索皮肤</button>
+            </form>
+        </div>
+
+        <h2>按 ID 打开</h2>
+        <div class="log-entry">
+            <form id="id-form" class="field-row" action="https://littleskin.cn/raw/" method="get" target="_blank"
+                rel="noopener noreferrer">
+                <input id="skin-id" type="text" name="id" inputmode="numeric" placeholder="皮肤 ID，比如 124556"
+                    aria-label="皮肤 ID" autocomplete="off" required>
+                <button type="submit" class="green">打开皮肤</button>
+            </form>
+            <p id="id-note" class="field-note" hidden></p>
+        </div>
+
+        <h2>用法</h2>
+        <div class="log-entry">
+            <ol>
+                <li>在搜索框输入皮肤名字，点“搜索皮肤”，到 LittleSkin 的结果页里挑一个。</li>
+                <li>点进详情页，地址栏最后那串数字就是这张皮肤的 ID。
+                    <figure class="shot">
+                        <img src="./assets/skin_help1.png" alt="地址栏里的皮肤 ID">
+                        <figcaption>地址栏最后那串数字</figcaption>
+                    </figure>
+                </li>
+                <li>把数字填进“按 ID 打开”，点“打开皮肤”。新标签页会显示皮肤原图，链接同时复制到剪贴板。</li>
+                <li>进游戏换皮肤，指令中间的 <code>classic</code> 不要漏掉，链接要用英文双引号包起来：
+                    <ul>
+                        <li><code>/skin set web classic "https://littleskin.cn/raw/124556"</code> 设置皮肤</li>
+                        <li><code>/skin clear</code> 清除皮肤</li>
+                    </ul>
+                    <figure class="shot">
+                        <img src="./assets/skin_help2.png" alt="在游戏内输入皮肤设置指令">
+                        <figcaption>注意指令格式，链接两侧是英文双引号,输入完按回车,服务器会自动下载皮肤,其他玩家也能看见</figcaption>
+                    </figure>
+                    引号是英文的 <code>"</code>，不是中文引号。没能自动复制的话，从新标签页地址栏手动复制。
+                </li>
+            </ol>
+        </div>
+
+        <p><a href="./index.html">返回首页</a></p>
+    </div>
+
+    <script>
+        (function () {
+            var KEY = 'xie-skin-visited';
+            var searchForm = document.getElementById('search-form');
+            var keyword = document.getElementById('keyword');
+            var idForm = document.getElementById('id-form');
+            var idInput = document.getElementById('skin-id');
+            var idNote = document.getElementById('id-note');
+            var tip = document.getElementById('cooldown-tip');
+            var tipText = document.getElementById('cooldown-text');
+            var buttons = document.querySelectorAll('.field-row button');
+            var cooling = false;
+
+            function seen() {
+                try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+            }
+
+            function markSeen() {
+                try { localStorage.setItem(KEY, '1'); } catch (e) { }
+            }
+
+            function setDisabled(state) {
+                for (var i = 0; i < buttons.length; i++) {
+                    buttons[i].disabled = state;
+                }
+            }
+
+            function startCooldown() {
+                if (seen()) return;
+                cooling = true;
+                setDisabled(true);
+                tip.hidden = false;
+
+                var left = 2;
+                var timer = setInterval(function () {
+                    left--;
+                    if (left > 0) {
+                        tipText.textContent = '首次打开，按钮 ' + left + ' 秒后可用，先看看下面的用法。';
+                        return;
+                    }
+                    clearInterval(timer);
+                    cooling = false;
+                    setDisabled(false);
+                    tip.hidden = true;
+                    markSeen();
+                }, 1000);
+            }
+
+            function copy(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text);
+                }
+                return new Promise(function (resolve, reject) {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-1000px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) { }
+                    document.body.removeChild(ta);
+                    ok ? resolve() : reject(new Error('copy'));
+                });
+            }
+
+            function note(text, ok) {
+                idNote.textContent = text;
+                idNote.classList.toggle('ok', ok);
+                idNote.classList.toggle('error', !ok);
+                idNote.hidden = false;
+            }
+
+            searchForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (cooling) return;
+                var v = keyword.value.trim();
+                if (!v) { keyword.focus(); return; }
+                window.open(
+                    'https://littleskin.cn/skinlib?filter=skin&keyword=' + encodeURIComponent(v) + '&sort=time&page=1',
+                    '_blank',
+                    'noopener'
+                );
+            });
+
+            idForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (cooling) return;
+                var v = idInput.value.trim();
+                if (!/^\d+$/.test(v)) {
+                    note('ID 是一串数字，在皮肤详情页地址栏最后。', false);
+                    idInput.focus();
+                    return;
+                }
+                var url = 'https://littleskin.cn/raw/' + v;
+                window.open(url, '_blank', 'noopener');
+                copy(url).then(function () {
+                    note('已复制，粘到指令里就行：' + url, true);
+                }).catch(function () {
+                    note('没能自动复制，从新标签页地址栏手动复制：' + url, false);
+                });
+            });
+
+            idInput.addEventListener('input', function () {
+                idNote.hidden = true;
+            });
+
+            startCooldown();
+        })();
+    </script>
+</body>
+
+</html>
